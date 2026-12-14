@@ -49,7 +49,9 @@ export default function HomePage() {
           <h2 className="font-mono text-[11px] uppercase tracking-widest text-muted">
             01 — Studio Tools
           </h2>
-          <span className="font-mono text-[11px] text-muted">5 tools · Free</span>
+          <span className="font-mono text-[11px] text-muted">
+            {TOOLS.length} tools · Free
+          </span>
         </div>
 
         <div className="divide-y divide-border border-y border-border">

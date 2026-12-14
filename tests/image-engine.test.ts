@@ -11,11 +11,21 @@ import {
 } from "../src/lib/image-engine/color-palette.ts";
 import { findNearestColor, PIXEL_PALETTES } from "../src/lib/image-engine/pixel-art.ts";
 import { computeVideoDurationMs } from "../src/lib/image-engine/film-video.ts";
+import { computeIgGridTiles } from "../src/lib/image-engine/ig-grid.ts";
 import { TOOLS, getToolBySlug } from "../src/data/tools.ts";
 
-test("TOOLS registry contains all 5 launch tools with valid SEO metadata", () => {
-  assert.equal(TOOLS.length, 5);
-  for (const slug of ["film-filter", "film-strip", "pixel-art", "ig-carousel", "color-palette"]) {
+test("TOOLS registry contains all 8 tools with valid SEO metadata", () => {
+  assert.equal(TOOLS.length, 8);
+  for (const slug of [
+    "film-filter",
+    "film-strip",
+    "pixel-art",
+    "ig-carousel",
+    "color-palette",
+    "polaroid-frame",
+    "ig-grid",
+    "halftone-maker",
+  ]) {
     const tool = getToolBySlug(slug);
     assert.ok(tool, `Missing tool ${slug}`);
     assert.ok(tool.faqs.length >= 3, `Tool ${slug} should have >= 3 FAQs`);
@@ -76,4 +86,13 @@ test("computeVideoDurationMs scales smoothly with frame count and speed", () => 
   assert.ok(slowRoll > fastRoll);
   const cutDur = computeVideoDurationMs(4, "framecut", "medium");
   assert.ok(cutDur >= 4000);
+});
+
+test("computeIgGridTiles produces 9 tiles with bottom-right Post #1 order", () => {
+  const tiles = computeIgGridTiles(1800, 1800, 3);
+  assert.equal(tiles.length, 9);
+  // Top-left (row 0, col 0) is posted last (#9); bottom-right (row 2, col 2) is Post #1
+  assert.equal(tiles[0].postOrder, 9);
+  assert.equal(tiles[8].postOrder, 1);
+  assert.equal(tiles[0].outSize, 1080);
 });

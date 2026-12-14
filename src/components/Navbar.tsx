@@ -26,14 +26,14 @@ export function Navbar() {
           <span className="font-mono text-xs text-muted">.art</span>
         </Link>
 
-        <nav className="hidden h-full items-center gap-6 md:flex" aria-label="Primary">
+        <nav className="hidden h-full items-center gap-4 lg:flex" aria-label="Primary">
           {TOOLS.map((tool) => {
             const active = pathname === `/${tool.slug}/` || pathname === `/${tool.slug}`;
             return (
               <Link
                 key={tool.slug}
                 href={`/${tool.slug}/`}
-                className={`relative flex h-full items-center text-[13px] font-medium transition ${
+                className={`relative flex h-full items-center whitespace-nowrap text-[13px] font-medium transition ${
                   active ? "text-fg" : "text-muted hover:text-fg"
                 }`}
               >
@@ -47,7 +47,7 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <span className="hidden font-mono text-[11px] text-muted lg:inline">
+          <span className="hidden font-mono text-[11px] text-muted xl:inline">
             LOCAL · NO UPLOAD
           </span>
 
@@ -64,7 +64,7 @@ export function Navbar() {
             type="button"
             onClick={() => setOpen((v) => !v)}
             aria-label="Toggle navigation menu"
-            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-md border border-border bg-surface text-fg md:hidden"
+            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-md border border-border bg-surface text-fg lg:hidden"
           >
             {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
@@ -72,7 +72,7 @@ export function Navbar() {
       </div>
 
       {open && (
-        <div className="border-t border-border bg-surface px-4 py-3 md:hidden">
+        <div className="border-t border-border bg-surface px-4 py-3 lg:hidden">
           <div className="flex flex-col gap-1">
             {TOOLS.map((tool) => {
               const active = pathname === `/${tool.slug}/` || pathname === `/${tool.slug}`;

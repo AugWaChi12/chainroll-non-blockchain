@@ -292,7 +292,169 @@ export const TOOLS: ToolDefinition[] = [
           "Never. All color sampling and card rendering happen locally inside your browser.",
       },
     ],
-    relatedSlugs: ["film-filter", "pixel-art", "film-strip"],
+    relatedSlugs: ["film-filter", "pixel-art", "polaroid-frame"],
+  },
+  {
+    slug: "polaroid-frame",
+    name: "Polaroid & Instax Frame Maker",
+    shortTitle: "Polaroid",
+    badge: "Instax & 600",
+    tagline: "Frame any photo in a tactile Polaroid 600 or Instax Mini print with custom captions, dates, and analog film tones.",
+    description:
+      "Turn digital shots into classic instant film prints right in your browser. Choose Polaroid 600 Square or Instax Mini ratios, add a handwritten-style caption and date, apply paper grain, and save directly to Photos.",
+    seoTitle: "Free Polaroid & Instax Frame Maker Online (Custom Caption & Date) | chainroll.art",
+    seoDescription:
+      "Add realistic Polaroid 600 and Instax Mini frames to your photos online for free. Customize captions, dates, paper tones, and analog film filters — 100% private in your browser.",
+    keywords: [
+      "polaroid frame maker online free",
+      "instax mini photo frame generator",
+      "add polaroid border to photo",
+      "instant film frame with caption",
+      "vintage polaroid photo editor browser",
+    ],
+    howToSteps: [
+      "Upload any photo from your camera roll (or test immediately with the built-in sample).",
+      "Choose Classic Polaroid 600 (1:1 square photo) or Instax Mini (vertical instant print) and pick a paper shade.",
+      "Type a short caption or date for the bottom chin and optionally apply a 35mm film color preset.",
+      "Export a crisp, watermark-free PNG or save straight to your phone Photos.",
+    ],
+    features: [
+      "Authentic Polaroid 600 and Instax Mini frame proportions with subtle inner shadow",
+      "Warm archival paper, pure white, or matte darkroom black frame options",
+      "Custom bottom caption and date stamp typography",
+      "Optional Kodak Portra, Fuji Superia, Cinestill 800T, or Ilford HP5 film tones",
+    ],
+    faqs: [
+      {
+        question: "What is the difference between Polaroid 600 and Instax Mini frames?",
+        answer:
+          "Polaroid 600 frames hold a classic 1:1 square image with a wide bottom chin, while Instax Mini frames use a taller vertical portrait window suited for phone photos.",
+      },
+      {
+        question: "Can I add text or a date to the bottom of the Polaroid?",
+        answer:
+          "Yes. Type any memory, location, or date into the Caption and Date fields and it renders immediately on the frame border.",
+      },
+      {
+        question: "Are my photos uploaded to a server?",
+        answer:
+          "No. Everything is composited locally inside your browser using HTML5 Canvas.",
+      },
+      {
+        question: "Can I save the Polaroid directly to iPhone or Android Photos?",
+        answer:
+          "Yes. On mobile devices, tap Save to Photos to open your native Share Sheet and save straight to your camera roll.",
+      },
+    ],
+    relatedSlugs: ["film-strip", "film-filter", "ig-grid"],
+  },
+  {
+    slug: "ig-grid",
+    name: "Instagram 3×3 Profile Grid Splitter",
+    shortTitle: "IG Grid",
+    badge: "3×3 & ZIP",
+    tagline: "Slice one photo into a 3×1, 3×2, or 3×3 Instagram profile grid with numbered posting order and one-click export.",
+    description:
+      "Turn a centerpiece photo into a giant multi-tile banner on your Instagram profile grid. Choose 3×1, 3×2, or 3×3 layouts, see exact posting order (bottom-right to top-left), and save all tiles to Photos or ZIP.",
+    seoTitle: "Free Instagram 3x3 Grid Splitter Online (9-Square Photo Cutter) | chainroll.art",
+    seoDescription:
+      "Split any photo into a 3x1, 3x2, or 3x3 Instagram profile grid online for free. Includes numbered posting order and one-click ZIP or Save to Photos export — 100% private.",
+    keywords: [
+      "instagram 3x3 grid maker",
+      "split photo into 9 squares instagram",
+      "instagram profile grid cutter online",
+      "3x2 photo grid splitter free",
+      "giant square instagram maker",
+    ],
+    howToSteps: [
+      "Upload any photo you want to span across your Instagram profile grid.",
+      "Select 3×1 (3 tiles), 3×2 (6 tiles), or 3×3 (9 tiles) and inspect the live grid cut lines.",
+      "Follow the numbered posting guide (post Tile 1 first — bottom-right — through the last tile so Instagram aligns the grid).",
+      "Save all tiles directly to Photos on mobile or download a numbered ZIP archive on desktop.",
+    ],
+    features: [
+      "Supports 3×1, 3×2, and 3×3 high-resolution 1080×1080 Instagram profile tiles",
+      "Clear posting-order badges so you never upload tiles backwards",
+      "One-click Save All to Photos on mobile or ordered ZIP download on desktop",
+      "100% browser-local slicing with zero watermarks",
+    ],
+    faqs: [
+      {
+        question: "In what order should I post the grid tiles on Instagram?",
+        answer:
+          "Instagram places your newest post at the top-left of your profile grid. Always upload starting from Post #1 (bottom-right tile) up to the last tile (top-left) so the completed picture aligns cleanly.",
+      },
+      {
+        question: "What resolution are the exported grid tiles?",
+        answer:
+          "Every tile is exported at 1080×1080 pixels (Instagram native square resolution) for crisp profile rendering.",
+      },
+      {
+        question: "Can I download just one tile if I need to repost it?",
+        answer:
+          "Yes. Every tile in the preview grid has its own individual download button.",
+      },
+      {
+        question: "Does chainroll.art store my photos?",
+        answer:
+          "Never. All slicing and ZIP packaging happen locally in your browser.",
+      },
+    ],
+    relatedSlugs: ["ig-carousel", "film-strip", "polaroid-frame"],
+  },
+  {
+    slug: "halftone-maker",
+    name: "Halftone & Risograph Poster Maker",
+    shortTitle: "Halftone",
+    badge: "Print Dots",
+    tagline: "Convert photos into vintage newspaper halftone dots and bold 2-color Risograph print posters in your browser.",
+    description:
+      "Create tactile comic, zine, and Risograph poster art from any image. Customize dot size, contrast, and authentic ink-on-paper colorways (Newsprint Black, Risograph Red, Cobalt Blue, Forest Green) with lossless PNG export.",
+    seoTitle: "Free Halftone & Risograph Photo Effect Generator Online | chainroll.art",
+    seoDescription:
+      "Turn any photo into retro newspaper halftone dots or 2-color Risograph print art online for free. Adjust dot size, contrast, and ink colors — 100% private in your browser.",
+    keywords: [
+      "halftone image generator online",
+      "risograph effect generator free",
+      "photo to halftone dots browser",
+      "vintage newspaper print filter",
+      "pop art dot pattern converter",
+    ],
+    howToSteps: [
+      "Drop any portrait, street shot, or graphic — or preview with our built-in sample.",
+      "Adjust Dot Spacing and Contrast to control how bold or fine the print pattern looks.",
+      "Pick a classic print ink & paper colorway (Newsprint, Risograph Red, Cobalt Zine, or Forest Ink) and optionally invert.",
+      "Export a razor-sharp PNG ready for posters, album covers, or social posts.",
+    ],
+    features: [
+      "True circular luminance-mapped halftone screening rendered at crisp resolution",
+      "Four curated Risograph & newsprint ink/paper colorways plus invert toggle",
+      "Real-time dot spacing and contrast sliders with Before/After comparison",
+      "100% client-side HTML5 Canvas — instant previews with zero uploads",
+    ],
+    faqs: [
+      {
+        question: "What is a halftone photo effect?",
+        answer:
+          "Halftone simulates continuous-tone photography using varying sizes of dots — larger dots for dark shadows and tiny dots for bright highlights — just like classic newspapers, zines, and Risograph prints.",
+      },
+      {
+        question: "What photos look best with Risograph halftone?",
+        answer:
+          "High-contrast portraits, architecture, and street photography produce the boldest, most graphic halftone posters.",
+      },
+      {
+        question: "Can I use these halftone prints for posters or album art?",
+        answer:
+          "Yes. Exported PNG files are watermark-free and yours to use for personal or commercial creative projects.",
+      },
+      {
+        question: "Are my images uploaded anywhere?",
+        answer:
+          "No. Every halftone dot is calculated locally inside your browser.",
+      },
+    ],
+    relatedSlugs: ["pixel-art", "color-palette", "film-filter"],
   },
 ];
 

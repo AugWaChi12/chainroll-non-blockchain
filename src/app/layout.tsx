@@ -36,6 +36,10 @@ export const metadata: Metadata = {
   description:
     "Minimal, browser-local 35mm film filters, film strips, 8-bit pixel art, seamless Instagram carousels, and color palettes. Zero uploads, zero servers.",
   manifest: "/manifest.json",
+  icons: {
+    icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
+    shortcut: "/favicon.svg",
+  },
   openGraph: {
     type: "website",
     siteName: SITE_NAME,
@@ -43,6 +47,14 @@ export const metadata: Metadata = {
     title: "chainroll.art — 35mm Film & Creative Studio Tools",
     description:
       "100% browser-local 35mm film filters, film strips, pixel art converter, IG carousel splitter, and color palette extractor.",
+    images: [{ url: "/og-image.jpg", width: 1200, height: 675, alt: "chainroll.art — 35mm Film & Browser Art Studio" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "chainroll.art — 35mm Film & Creative Studio Tools",
+    description:
+      "100% browser-local 35mm film filters, film strips, pixel art converter, IG carousel splitter, and color palette extractor.",
+    images: ["/og-image.jpg"],
   },
 };
 

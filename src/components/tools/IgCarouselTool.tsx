@@ -50,7 +50,7 @@ export function IgCarouselTool() {
   const [zipping, setZipping] = useState(false);
 
   const loadSample = useCallback(async () => {
-    const sample = await createSampleImageElement(0, 2400, 900);
+    const sample = await createSampleImageElement(3, 1920, 1080);
     setSourceImg(sample.img);
     setTransform(DEFAULT_CAROUSEL_TRANSFORM);
     setActiveSlide(0);

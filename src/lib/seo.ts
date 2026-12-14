@@ -16,11 +16,13 @@ export function buildToolMetadata(tool: ToolDefinition): Metadata {
       url,
       siteName: SITE_NAME,
       type: "website",
+      images: [{ url: "/og-image.jpg", width: 1200, height: 675, alt: `${tool.name} — ${SITE_NAME}` }],
     },
     twitter: {
       card: "summary_large_image",
       title: tool.seoTitle,
       description: tool.seoDescription,
+      images: ["/og-image.jpg"],
     },
   };
 }

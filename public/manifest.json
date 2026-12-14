@@ -1,9 +1,16 @@
 {
-  "name": "chainroll.art — Free 35mm Film & Art Tools",
+  "name": "chainroll.art — 35mm Film & Creative Studio",
   "short_name": "chainroll.art",
   "description": "100% browser-local 35mm film filters, film strips, pixel art converter, IG carousel splitter, and color palette extractor.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0e0e11",
-  "theme_color": "#f59e0b"
+  "background_color": "#09090b",
+  "theme_color": "#09090b",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
 }

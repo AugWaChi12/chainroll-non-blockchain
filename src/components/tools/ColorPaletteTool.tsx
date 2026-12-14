@@ -19,7 +19,7 @@ export function ColorPaletteTool() {
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
   const loadSample = useCallback(async () => {
-    const sample = await createSampleImageElement(0, 1200, 800);
+    const sample = await createSampleImageElement(1, 1200, 800);
     setSourceImg(sample.img);
     setPreviewUrl(sample.dataUrl);
   }, []);

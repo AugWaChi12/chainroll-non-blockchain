@@ -6,7 +6,8 @@ import { ImageDropzone } from "@/components/ImageDropzone";
 import { BeforeAfterCanvas } from "@/components/BeforeAfterCanvas";
 import { createSampleImageElement } from "@/lib/image-engine/sample-image";
 import {
-  downloadCanvas,
+  exportCanvasSmart,
+  isMobileSharePreferred,
   loadImageFromFile,
   type ExportFormat,
 } from "@/lib/image-engine/export-utils";
@@ -22,6 +23,11 @@ export function FilmFilterTool() {
   const [sourceImg, setSourceImg] = useState<HTMLImageElement | null>(null);
   const [originalUrl, setOriginalUrl] = useState<string | null>(null);
   const [format, setFormat] = useState<ExportFormat>("png");
+  const [mobileShare, setMobileShare] = useState(false);
+
+  useEffect(() => {
+    setMobileShare(isMobileSharePreferred());
+  }, []);
   const [settings, setSettings] = useState<FilmFilterSettings>({
     preset: "portra400",
     ...FILM_PRESETS[0].defaults,
@@ -178,13 +184,19 @@ export function FilmFilterTool() {
               type="button"
               onClick={() => {
                 if (canvasRef.current) {
-                  downloadCanvas(canvasRef.current, `chainroll-${settings.preset}`, format);
+                  void exportCanvasSmart(
+                    canvasRef.current,
+                    `chainroll-${settings.preset}`,
+                    format
+                  );
                 }
               }}
               className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-accent px-4 py-3 text-xs font-semibold tracking-wide text-accent-fg transition hover:opacity-85"
             >
               <Download className="h-4 w-4" />
-              Export {format === "jpeg" ? "JPG" : format.toUpperCase()}
+              {mobileShare
+                ? "Save to Photos"
+                : `Export ${format === "jpeg" ? "JPG" : format.toUpperCase()}`}
             </button>
           </div>
         </div>

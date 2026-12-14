@@ -5,7 +5,8 @@ import { Download, Trash2 } from "lucide-react";
 import { ImageDropzone } from "@/components/ImageDropzone";
 import { createSampleImageElement } from "@/lib/image-engine/sample-image";
 import {
-  downloadCanvas,
+  exportCanvasSmart,
+  isMobileSharePreferred,
   loadImageFromFile,
   type ExportFormat,
 } from "@/lib/image-engine/export-utils";
@@ -26,6 +27,11 @@ export function FilmStripTool() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [frames, setFrames] = useState<FrameItem[]>([]);
   const [format, setFormat] = useState<ExportFormat>("png");
+  const [mobileShare, setMobileShare] = useState(false);
+
+  useEffect(() => {
+    setMobileShare(isMobileSharePreferred());
+  }, []);
   const [options, setOptions] = useState<FilmStripOptions>({
     orientation: "vertical",
     edgeLabel: "CHAINROLL 400",
@@ -258,13 +264,17 @@ export function FilmStripTool() {
               type="button"
               onClick={() => {
                 if (canvasRef.current) {
-                  downloadCanvas(canvasRef.current, "chainroll-film-strip", format);
+                  void exportCanvasSmart(
+                    canvasRef.current,
+                    "chainroll-film-strip",
+                    format
+                  );
                 }
               }}
               className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-accent px-4 py-3 text-xs font-semibold tracking-wide text-accent-fg transition hover:opacity-85"
             >
               <Download className="h-4 w-4" />
-              Export Film Strip
+              {mobileShare ? "Save Film Strip to Photos" : "Export Film Strip"}
             </button>
           </div>
         </div>

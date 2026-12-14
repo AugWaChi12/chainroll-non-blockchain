@@ -6,8 +6,10 @@ import { ImageDropzone } from "@/components/ImageDropzone";
 import { createSampleImageElement } from "@/lib/image-engine/sample-image";
 import {
   downloadBlob,
-  downloadCanvas,
+  exportCanvasSmart,
+  isMobileSharePreferred,
   loadImageFromFile,
+  shareMultipleCanvasesToPhotos,
 } from "@/lib/image-engine/export-utils";
 import {
   buildCarouselZip,
@@ -48,6 +50,12 @@ export function IgCarouselTool() {
   const [slideUrls, setSlideUrls] = useState<string[]>([]);
   const [activeSlide, setActiveSlide] = useState(0);
   const [zipping, setZipping] = useState(false);
+  const [savingPhotos, setSavingPhotos] = useState(false);
+  const [mobileShare, setMobileShare] = useState(false);
+
+  useEffect(() => {
+    setMobileShare(isMobileSharePreferred());
+  }, []);
 
   const loadSample = useCallback(async () => {
     const sample = await createSampleImageElement(3, 1920, 1080);
@@ -167,6 +175,22 @@ export function IgCarouselTool() {
     }
   };
 
+  const handleSaveAllToPhotos = async () => {
+    if (!sourceImg || slices.length === 0) return;
+    setSavingPhotos(true);
+    try {
+      const canvases = slices.map((s) =>
+        renderSingleCarouselSlide(sourceImg, s.index, slideCount, ratio, transform)
+      );
+      const shared = await shareMultipleCanvasesToPhotos(canvases, "chainroll-slide");
+      if (!shared) {
+        await handleDownloadZip();
+      }
+    } finally {
+      setSavingPhotos(false);
+    }
+  };
+
   const handleDownloadSingle = (slideIndex: number) => {
     if (!sourceImg) return;
     const canvas = renderSingleCarouselSlide(
@@ -176,7 +200,7 @@ export function IgCarouselTool() {
       ratio,
       transform
     );
-    downloadCanvas(
+    void exportCanvasSmart(
       canvas,
       `chainroll-slide-${String(slideIndex + 1).padStart(2, "0")}`,
       "png"
@@ -483,16 +507,41 @@ export function IgCarouselTool() {
             </div>
           </div>
 
-          <div className="border-t border-border pt-4">
-            <button
-              type="button"
-              disabled={zipping}
-              onClick={handleDownloadZip}
-              className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-accent px-4 py-3 text-xs font-semibold tracking-wide text-accent-fg transition hover:opacity-85 disabled:opacity-50"
-            >
-              <Archive className="h-4 w-4" />
-              {zipping ? "Packaging ZIP..." : `Download ${slideCount} Slides (ZIP)`}
-            </button>
+          <div className="space-y-2 border-t border-border pt-4">
+            {mobileShare ? (
+              <>
+                <button
+                  type="button"
+                  disabled={savingPhotos}
+                  onClick={handleSaveAllToPhotos}
+                  className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-accent px-4 py-3 text-xs font-semibold tracking-wide text-accent-fg transition hover:opacity-85 disabled:opacity-50"
+                >
+                  <Download className="h-4 w-4" />
+                  {savingPhotos
+                    ? "Preparing Slides..."
+                    : `Save All ${slideCount} Slides to Photos`}
+                </button>
+                <button
+                  type="button"
+                  disabled={zipping}
+                  onClick={handleDownloadZip}
+                  className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-md border border-border bg-bg px-4 py-2 text-xs font-medium text-muted transition hover:text-fg disabled:opacity-50"
+                >
+                  <Archive className="h-3.5 w-3.5" />
+                  {zipping ? "Packaging ZIP..." : "Or Download as ZIP"}
+                </button>
+              </>
+            ) : (
+              <button
+                type="button"
+                disabled={zipping}
+                onClick={handleDownloadZip}
+                className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-accent px-4 py-3 text-xs font-semibold tracking-wide text-accent-fg transition hover:opacity-85 disabled:opacity-50"
+              >
+                <Archive className="h-4 w-4" />
+                {zipping ? "Packaging ZIP..." : `Download ${slideCount} Slides (ZIP)`}
+              </button>
+            )}
           </div>
         </div>
       </div>

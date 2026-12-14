@@ -5,7 +5,11 @@ import { Download } from "lucide-react";
 import { ImageDropzone } from "@/components/ImageDropzone";
 import { BeforeAfterCanvas } from "@/components/BeforeAfterCanvas";
 import { createSampleImageElement } from "@/lib/image-engine/sample-image";
-import { downloadCanvas, loadImageFromFile } from "@/lib/image-engine/export-utils";
+import {
+  exportCanvasSmart,
+  isMobileSharePreferred,
+  loadImageFromFile,
+} from "@/lib/image-engine/export-utils";
 import {
   renderPixelArt,
   type PixelArtOptions,
@@ -23,6 +27,11 @@ export function PixelArtTool() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [sourceImg, setSourceImg] = useState<HTMLImageElement | null>(null);
   const [originalUrl, setOriginalUrl] = useState<string | null>(null);
+  const [mobileShare, setMobileShare] = useState(false);
+
+  useEffect(() => {
+    setMobileShare(isMobileSharePreferred());
+  }, []);
   const [options, setOptions] = useState<PixelArtOptions>({
     pixelSize: 10,
     palette: "retro8bit",
@@ -137,7 +146,7 @@ export function PixelArtTool() {
               type="button"
               onClick={() => {
                 if (canvasRef.current) {
-                  downloadCanvas(
+                  void exportCanvasSmart(
                     canvasRef.current,
                     `chainroll-pixel-${options.palette}`,
                     "png"
@@ -147,7 +156,7 @@ export function PixelArtTool() {
               className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-accent px-4 py-3 text-xs font-semibold tracking-wide text-accent-fg transition hover:opacity-85"
             >
               <Download className="h-4 w-4" />
-              Export Lossless PNG
+              {mobileShare ? "Save Pixel Art to Photos" : "Export Lossless PNG"}
             </button>
           </div>
         </div>

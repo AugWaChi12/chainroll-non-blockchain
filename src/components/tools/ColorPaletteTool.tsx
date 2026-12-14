@@ -4,7 +4,11 @@ import React, { useCallback, useEffect, useState } from "react";
 import { Check, Copy, Download } from "lucide-react";
 import { ImageDropzone } from "@/components/ImageDropzone";
 import { createSampleImageElement } from "@/lib/image-engine/sample-image";
-import { downloadCanvas, loadImageFromFile } from "@/lib/image-engine/export-utils";
+import {
+  exportCanvasSmart,
+  isMobileSharePreferred,
+  loadImageFromFile,
+} from "@/lib/image-engine/export-utils";
 import {
   extractPaletteFromImage,
   formatTailwindTheme,
@@ -17,6 +21,11 @@ export function ColorPaletteTool() {
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [colors, setColors] = useState<ExtractedColor[]>([]);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
+  const [mobileShare, setMobileShare] = useState(false);
+
+  useEffect(() => {
+    setMobileShare(isMobileSharePreferred());
+  }, []);
 
   const loadSample = useCallback(async () => {
     const sample = await createSampleImageElement(1, 1200, 800);
@@ -48,7 +57,7 @@ export function ColorPaletteTool() {
   const handleExportCard = () => {
     if (!sourceImg || colors.length === 0) return;
     const cardCanvas = renderPaletteCard(sourceImg, colors);
-    downloadCanvas(cardCanvas, "chainroll-palette-card", "png");
+    void exportCanvasSmart(cardCanvas, "chainroll-palette-card", "png");
   };
 
   const tailwindSnippet = formatTailwindTheme(colors);
@@ -79,7 +88,7 @@ export function ColorPaletteTool() {
             className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-accent px-4 py-3 text-xs font-semibold tracking-wide text-accent-fg transition hover:opacity-85"
           >
             <Download className="h-4 w-4" />
-            Export Studio Palette Card (PNG)
+            {mobileShare ? "Save Palette Card to Photos" : "Export Studio Palette Card (PNG)"}
           </button>
         </div>
 

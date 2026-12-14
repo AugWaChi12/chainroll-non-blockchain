@@ -2,7 +2,7 @@ import {
   applyFilmFilterToImageData,
   FILM_PRESETS,
   type FilmPresetId,
-} from "./film-filter";
+} from "./film-filter.ts";
 
 export type FilmStripOrientation = "vertical" | "horizontal";
 

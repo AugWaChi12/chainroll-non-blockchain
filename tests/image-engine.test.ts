@@ -10,6 +10,7 @@ import {
   rgbToHex,
 } from "../src/lib/image-engine/color-palette.ts";
 import { findNearestColor, PIXEL_PALETTES } from "../src/lib/image-engine/pixel-art.ts";
+import { computeVideoDurationMs } from "../src/lib/image-engine/film-video.ts";
 import { TOOLS, getToolBySlug } from "../src/data/tools.ts";
 
 test("TOOLS registry contains all 5 launch tools with valid SEO metadata", () => {
@@ -67,4 +68,12 @@ test("findNearestColor maps RGB to closest GameBoy palette color", () => {
   assert.deepEqual(dark, PIXEL_PALETTES.gameboy[0]);
   const light = findNearestColor(240, 250, 210, PIXEL_PALETTES.gameboy);
   assert.deepEqual(light, PIXEL_PALETTES.gameboy[3]);
+});
+
+test("computeVideoDurationMs scales smoothly with frame count and speed", () => {
+  const slowRoll = computeVideoDurationMs(4, "rolling", "slow");
+  const fastRoll = computeVideoDurationMs(4, "rolling", "fast");
+  assert.ok(slowRoll > fastRoll);
+  const cutDur = computeVideoDurationMs(4, "framecut", "medium");
+  assert.ok(cutDur >= 4000);
 });

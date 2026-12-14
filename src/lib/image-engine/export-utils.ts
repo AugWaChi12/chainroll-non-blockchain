@@ -115,6 +115,33 @@ export async function exportCanvasSmart(
   return "downloaded";
 }
 
+export async function exportVideoBlobSmart(
+  blob: Blob,
+  filenameBase: string,
+  ext: "mp4" | "webm",
+  mimeType: string
+): Promise<"shared" | "downloaded"> {
+  const filename = `${filenameBase}.${ext}`;
+  if (isMobileSharePreferred()) {
+    try {
+      const file = new File([blob], filename, { type: mimeType });
+      if (navigator.canShare({ files: [file] })) {
+        await navigator.share({
+          files: [file],
+          title: filenameBase,
+        });
+        return "shared";
+      }
+    } catch (err) {
+      if (err instanceof Error && err.name === "AbortError") {
+        return "shared";
+      }
+    }
+  }
+  downloadBlob(blob, filename);
+  return "downloaded";
+}
+
 /**
  * Shares multiple rendered slide canvases directly to mobile Share Sheet
  * so users can tap "Save N Images" straight into Photos without unzipping.

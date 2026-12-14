@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-bg: var(--cr-bg);
+  --color-surface: var(--cr-surface);
+  --color-surface-2: var(--cr-surface-2);
+  --color-border: var(--cr-border);
+  --color-fg: var(--cr-fg);
+  --color-muted: var(--cr-muted);
+  --color-accent: var(--cr-accent);
+  --color-accent-fg: var(--cr-accent-fg);
+  --color-signal: var(--cr-signal);
+  --color-success: var(--cr-success);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+:root {
+  --cr-bg: #f6f5f1;
+  --cr-surface: #ffffff;
+  --cr-surface-2: #eeece6;
+  --cr-border: #e2dfd7;
+  --cr-fg: #111111;
+  --cr-muted: #6c6960;
+  --cr-accent: #111111;
+  --cr-accent-fg: #ffffff;
+  --cr-signal: #e84a27;
+  --cr-success: #16794c;
+  --cr-stage-dot: rgba(17, 17, 17, 0.08);
+}
+
+.dark {
+  --cr-bg: #09090b;
+  --cr-surface: #111114;
+  --cr-surface-2: #19191e;
+  --cr-border: #25252c;
+  --cr-fg: #f4f4f5;
+  --cr-muted: #8a8a96;
+  --cr-accent: #f4f4f5;
+  --cr-accent-fg: #09090b;
+  --cr-signal: #ef5a36;
+  --cr-success: #4ade80;
+  --cr-stage-dot: rgba(255, 255, 255, 0.07);
+}
+
+html,
+body {
+  background-color: var(--cr-bg);
+  color: var(--cr-fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle darkroom / light-table stage backdrop */
+.studio-stage {
+  background-color: var(--cr-bg);
+  background-image: radial-gradient(var(--cr-stage-dot) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* Minimal bespoke range slider */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 2px;
+  background: var(--cr-border);
+  border-radius: 999px;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--cr-fg);
+  border: 2px solid var(--cr-surface);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  transition: transform 0.12s ease;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--cr-fg);
+  border: 2px solid var(--cr-surface);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}

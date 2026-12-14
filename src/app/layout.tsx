@@ -70,7 +70,8 @@ const themeInitScript = `
 `;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  const adsenseClient = process.env.NEXT_PUBLIC_ADSENSE_CLIENT;
+  const adsenseClient =
+    process.env.NEXT_PUBLIC_ADSENSE_CLIENT || "ca-pub-2411613746080133";
 
   return (
     <html
@@ -79,14 +80,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`${inter.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable}`}
     >
       <head>
+        <meta name="google-adsense-account" content={adsenseClient} />
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
-        {adsenseClient && (
-          <script
-            async
-            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseClient}`}
-            crossOrigin="anonymous"
-          />
-        )}
+        <script
+          async
+          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseClient}`}
+          crossOrigin="anonymous"
+        />
       </head>
       <body className="flex min-h-screen flex-col bg-bg text-fg antialiased">
         <ThemeProvider>
